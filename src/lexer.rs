@@ -76,7 +76,12 @@ pub fn tokenize(source: &str) -> Result<LexResult, LexError> {
                     col: c,
                 });
             } else if let Some((accept_state, end)) = last_accept {
-                emit(&mut result, accept_state, &chars[start..end], positions[start])?;
+                emit(
+                    &mut result,
+                    accept_state,
+                    &chars[start..end],
+                    positions[start],
+                )?;
             }
 
             let (l, c) = positions[i];
@@ -86,9 +91,7 @@ pub fn tokenize(source: &str) -> Result<LexResult, LexError> {
                 line: l,
                 col: c,
             };
-            result.trace.push(TraceEvent::Eof {
-                token: eof.clone(),
-            });
+            result.trace.push(TraceEvent::Eof { token: eof.clone() });
             result.tokens.push(eof);
             break;
         }
@@ -124,7 +127,12 @@ pub fn tokenize(source: &str) -> Result<LexResult, LexError> {
                         col: c,
                     });
                 };
-                emit(&mut result, accept_state, &chars[start..end], positions[start])?;
+                emit(
+                    &mut result,
+                    accept_state,
+                    &chars[start..end],
+                    positions[start],
+                )?;
 
                 // Maximal munch: give back everything after the last accepted
                 // token and re-read the character that stopped us from S.

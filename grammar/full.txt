@@ -1,0 +1,41 @@
+# Final uami grammar, with EBNF loops expanded into tail variables.
+# Symbols are whitespace separated; "|" separates alternatives; eps is empty.
+# 74 productions, 36 variables, 39 terminals.
+
+Prog -> Stmts
+Stmts -> Stmt Stmts | eps
+Stmt -> Decl | Assign ; | If | Iter | Print | Block
+Decl -> DeclCore ;
+DeclCore -> u IDENT DeclRest
+DeclRest -> = Expr | am Type TypeInit
+TypeInit -> = Expr | eps
+Assign -> IDENT AssignOp Expr
+AssignOp -> = | += | -= | *= | /= | %=
+If -> if Expr Block ElsePart
+ElsePart -> else ElseBody | eps
+ElseBody -> If | Block
+Iter -> Iterate ( Init ; Expr ; Assign ) Block
+Init -> DeclCore | Assign
+Print -> print ( Expr ) ;
+Block -> { Stmts }
+Type -> int | bool | string
+
+Expr -> Or
+Or -> And OrT
+OrT -> || And OrT | eps
+And -> Eq AndT
+AndT -> && Eq AndT | eps
+Eq -> Cmp EqT
+EqT -> EqOp Cmp EqT | eps
+Cmp -> Add CmpT
+CmpT -> CmpOp Add CmpT | eps
+Add -> Term AddT
+AddT -> AddOp Term AddT | eps
+Term -> Unary TermT
+TermT -> MulOp Unary TermT | eps
+Unary -> ! Unary | - Unary | Primary
+Primary -> INT | STRING | true | false | IDENT | ( Expr )
+EqOp -> == | !=
+CmpOp -> < | <= | > | >=
+AddOp -> + | -
+MulOp -> * | / | %

@@ -141,6 +141,43 @@ impl Tokens {
             Self::Eof => "EOF",
         }
     }
+
+    /// The grammar terminal this token stands for, or `None` for `EOF`.
+    /// This is the bridge between the lexer and the grammar-as-data.
+    pub fn terminal(&self) -> Option<&'static str> {
+        Some(match self {
+            Self::Ident(_) => "IDENT",
+            Self::Int(_) => "INT",
+            Self::StringLit(_) => "STRING",
+            Self::Keyword(keyword) => keyword.as_str(),
+            Self::Plus => "+",
+            Self::Minus => "-",
+            Self::Star => "*",
+            Self::Slash => "/",
+            Self::Percent => "%",
+            Self::Lt => "<",
+            Self::Le => "<=",
+            Self::Gt => ">",
+            Self::Ge => ">=",
+            Self::Eq => "==",
+            Self::Ne => "!=",
+            Self::And => "&&",
+            Self::Or => "||",
+            Self::Not => "!",
+            Self::Assign => "=",
+            Self::PlusEq => "+=",
+            Self::MinusEq => "-=",
+            Self::StarEq => "*=",
+            Self::SlashEq => "/=",
+            Self::PercentEq => "%=",
+            Self::LParen => "(",
+            Self::RParen => ")",
+            Self::LBrace => "{",
+            Self::RBrace => "}",
+            Self::Semi => ";",
+            Self::Eof => return None,
+        })
+    }
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -176,7 +213,11 @@ pub struct LexError {
 
 impl fmt::Display for LexError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "{} at line {}, column {}", self.message, self.line, self.col)
+        write!(
+            f,
+            "{} at line {}, column {}",
+            self.message, self.line, self.col
+        )
     }
 }
 

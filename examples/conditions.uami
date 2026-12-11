@@ -1,6 +1,7 @@
 u n = 15;
 if n % 15 == 0 {
     print("fizzbuzz");
+    u paru = 20 * 12 + 32;
 } else if n % 3 == 0 {
     print("fizz");
 } else {

@@ -1,0 +1,8 @@
+# Miniature expression grammar from the PDA design: E, R, T, S, F.
+# 8 productions, 5 variables, 5 terminals.
+
+E -> T R
+R -> + T R | eps
+T -> F S
+S -> * F S | eps
+F -> n | ( E )
