@@ -384,3 +384,61 @@ impl Program {
         out
     }
 }
+
+/// Visits every expression in the program in source order.
+pub fn walk_exprs(program: &Program, mut f: impl FnMut(&Expr)) {
+    fn walk_block(block: &Block, f: &mut impl FnMut(&Expr)) {
+        for stmt in &block.stmts {
+            walk_stmt(stmt, f);
+        }
+    }
+    fn walk_stmt(stmt: &Stmt, f: &mut impl FnMut(&Expr)) {
+        match &stmt.kind {
+            StmtKind::Decl { init, .. } => {
+                if let Some(expr) = init {
+                    walk_expr(expr, f);
+                }
+            }
+            StmtKind::Assign { value, .. } => walk_expr(value, f),
+            StmtKind::If {
+                cond,
+                then_block,
+                else_branch,
+            } => {
+                walk_expr(cond, f);
+                walk_block(then_block, f);
+                if let Some(else_branch) = else_branch {
+                    walk_stmt(else_branch, f);
+                }
+            }
+            StmtKind::Iterate {
+                init,
+                cond,
+                step,
+                body,
+            } => {
+                walk_stmt(init, f);
+                walk_expr(cond, f);
+                walk_stmt(step, f);
+                walk_block(body, f);
+            }
+            StmtKind::Print(expr) => walk_expr(expr, f),
+            StmtKind::Block(block) => walk_block(block, f),
+        }
+    }
+    fn walk_expr(expr: &Expr, f: &mut impl FnMut(&Expr)) {
+        match &expr.kind {
+            ExprKind::Int(_) | ExprKind::Str(_) | ExprKind::Bool(_) | ExprKind::Ident(_) => {}
+            ExprKind::Unary { operand, .. } => walk_expr(operand, f),
+            ExprKind::Binary { left, right, .. } => {
+                walk_expr(left, f);
+                walk_expr(right, f);
+            }
+        }
+        f(expr);
+    }
+
+    for stmt in &program.stmts {
+        walk_stmt(stmt, &mut f);
+    }
+}
