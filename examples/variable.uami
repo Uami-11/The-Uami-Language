@@ -1,1 +1,2 @@
 u counter = 0;
+print(counter);

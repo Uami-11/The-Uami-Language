@@ -1,1 +1,7 @@
-print("hello World");
+u name = "Nirwa";
+
+if name == "Nirwan" {
+    print("Diddy blud");
+} else {
+        print("Cool");
+    }

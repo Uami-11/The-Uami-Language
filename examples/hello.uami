@@ -1,1 +1,11 @@
-print("hello");
+u number = 10; // comment
+if number == 10 {
+    print("Number 10");
+}
+
+u total am int;
+Iterate (u i = 0; i <= 10; i += 1) {
+    total += i;
+}
+print(total);
+

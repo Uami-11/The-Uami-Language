@@ -1,8 +1,13 @@
 pub mod ast;
+pub mod bytecode;
 pub mod checker;
+pub mod compiler;
 pub mod dfa;
+pub mod disasm;
 pub mod grammar;
 pub mod lexer;
 pub mod parser;
 pub mod pda;
+pub mod tm;
 pub mod token;
+pub mod vm;
